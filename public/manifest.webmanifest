@@ -1,0 +1,33 @@
+{
+  "name": "Residencial Ventura",
+  "short_name": "Ventura",
+  "description": "Proyecto vendido y entregado: 30 lotes de 500 a 550,67 m² en el Sector San Fernando, Sangolquí, Pichincha. Archivo del proyecto.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "es",
+  "dir": "ltr",
+  "background_color": "#F6F3EC",
+  "theme_color": "#FAB71B",
+  "icons": [
+    {
+      "src": "/img/ventura/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/ventura/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/ventura/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

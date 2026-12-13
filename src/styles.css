@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+ * Tipografías de marca, servidas desde el propio sitio (sin CDN).
+ * Heebo para titulares, Open Sans para cuerpo y Montserrat para etiquetas.
+ * ---------------------------------------------------------------------- */
+@font-face {
+  font-family: "Heebo";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/heebo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  /* ---------------------------------------------------------------------
+   * Residencial Ventura
+   * Dorado de marca, carbón, papel de archivo y noche editorial.
+   * ------------------------------------------------------------------- */
+  --color-ventura-oro: #fab71b;
+  --color-ventura-oro-claro: #ffd66b;
+  --color-ventura-oro-suave: #fff4d6;
+  --color-ventura-oro-texto: #8c5a00;
+  --color-ventura-carbon: #212934;
+  /* Alias de transición: la base traía la paleta morada en las clases. */
+  --color-ventura-morado: #212934;
+  --color-ventura-morado-oscuro: #171d25;
+  --color-ventura-morado-claro: #8c5a00;
+  --color-ventura-morado-suave: #f1eadc;
+  --color-ventura-profundo: #171d25;
+  --color-ventura-profundo-suave: #212934;
+  --color-ventura-carbon-suave: #363636;
+  --color-ventura-noche: #171d25;
+  --color-ventura-noche-suave: #212934;
+  --color-ventura-papel: #f6f3ec;
+  --color-ventura-hueso: #fcfaf5;
+  --color-ventura-texto: #4b5158;
+  --color-ventura-linea: #e5ded2;
+  --color-wa: #25d366;
+  --color-blanco: #ffffff;
+
+  --font-display: "Heebo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquesina: marquesina 46s linear infinite;
+  --animate-flotar: flotar 8s ease-in-out infinite;
+
+  @keyframes marquesina {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-ventura-papel font-body text-ventura-carbon antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display;
+    font-weight: 800;
+  }
+
+  ::selection {
+    @apply bg-ventura-oro/60 text-ventura-noche;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ventura-carbon) var(--color-ventura-papel);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ventura-papel);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ventura-carbon-suave);
+    border-radius: 8px;
+    border: 2px solid var(--color-ventura-papel);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ventura-carbon);
+  }
+}
+
+@layer components {
+  .titulo-seccion {
+    @apply font-display text-[clamp(2rem,4.2vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.04em];
+  }
+
+  .texto-balanceado {
+    text-wrap: balance;
+  }
+
+  .etiqueta {
+    @apply inline-flex items-center gap-2 font-label text-[10px] font-bold uppercase tracking-[0.24em] sm:text-[11px];
+  }
+
+  .etiqueta::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.65;
+  }
+
+  .etiqueta--sin-linea::before {
+    display: none;
+  }
+
+  /* Sello de archivo: vendido y entregado. */
+  .sello {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-ventura-noche) 35%, transparent);
+    background: var(--color-ventura-oro);
+    padding: 0.65rem 0.95rem;
+    color: var(--color-ventura-noche);
+    font-family: var(--font-label);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-ventura-noche) 22%, transparent);
+  }
+
+  .sello--oscuro {
+    border-color: color-mix(in srgb, var(--color-ventura-oro) 80%, transparent);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-ventura-oro) 24%, transparent);
+  }
+
+  /* Fondo editorial con halos de marca. */
+  .fondo-topo {
+    background-image: radial-gradient(
+        900px 500px at 92% -10%,
+        color-mix(in srgb, var(--color-ventura-oro) 12%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        720px 420px at 0% 100%,
+        color-mix(in srgb, var(--color-ventura-carbon) 6%, transparent),
+        transparent 70%
+      );
+  }
+
+  .fondo-topo-oscuro {
+    background-image: radial-gradient(
+        900px 520px at 88% -12%,
+        color-mix(in srgb, var(--color-ventura-oro) 16%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(
+        680px 420px at 2% 102%,
+        color-mix(in srgb, var(--color-ventura-oro) 7%, transparent),
+        transparent 70%
+      );
+  }
+
+  /* Scroll horizontal fino para planos y tablas. */
+  .scroll-fino {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ventura-oro) 70%, transparent) transparent;
+  }
+
+  .scroll-fino::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scroll-fino::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ventura-oro) 65%, transparent);
+  }
+
+  /* Filas de la ficha histórica. */
+  .fila-ficha:hover {
+    background: color-mix(in srgb, var(--color-ventura-oro) 9%, var(--color-blanco));
+  }
+
+  /* El botón flotante se oculta mientras el menú móvil está abierto. */
+  .wa-flotante {
+    transition: opacity 0.2s ease;
+  }
+
+  .menu-movil-abierto .wa-flotante {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Marco de archivo con esquinas. */
+  .marco-archivo {
+    position: relative;
+  }
+
+  .marco-archivo::before,
+  .marco-archivo::after {
+    content: "";
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-color: color-mix(in srgb, var(--color-ventura-oro) 70%, transparent);
+    pointer-events: none;
+  }
+
+  .marco-archivo::before {
+    left: -1px;
+    top: -1px;
+    border-left: 1px solid;
+    border-top: 1px solid;
+  }
+
+  .marco-archivo::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+  }
+
+  /* Línea vertical punteada de la cronología. */
+  .linea-hitos {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ventura-oro) 75%, transparent) 0 45%,
+      transparent 45% 100%
+    );
+    background-size: 1px 9px;
+    background-repeat: repeat-y;
+  }
+
+  /* Filete dorado con degradado para separar bloques editoriales. */
+  .filete-oro {
+    background: linear-gradient(
+      90deg,
+      var(--color-ventura-oro) 0%,
+      color-mix(in srgb, var(--color-ventura-oro) 35%, transparent) 60%,
+      transparent 100%
+    );
+  }
+
+  /* Visor 360: fondo de archivo y controles con el dorado de marca. */
+  .visor-360 .psv-container {
+    background: var(--color-ventura-noche);
+  }
+
+  /* Área táctil ampliada de los hotspots del plano, sin cambiar el punto visible. */
+  .hotspot-lote::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .visor-360 .psv-navbar {
+    background: color-mix(in srgb, var(--color-ventura-noche) 88%, transparent);
+  }
+}
+
+@layer utilities {
+  .animate-marquesina {
+    animation: var(--animate-marquesina);
+  }
+
+  .sombra-archivo {
+    box-shadow: 0 24px 70px -46px color-mix(in srgb, var(--color-ventura-noche) 55%, transparent);
+  }
+
+  .sombra-archivo-fuerte {
+    box-shadow: 0 40px 100px -48px color-mix(in srgb, var(--color-ventura-noche) 75%, transparent);
+  }
+
+  .texto-contorno {
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ventura-oro) 60%, transparent);
+    color: transparent;
+  }
+
+  .texto-oro {
+    background: linear-gradient(
+      100deg,
+      var(--color-ventura-oro) 0%,
+      var(--color-ventura-oro-claro) 48%,
+      var(--color-ventura-oro) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .borde-oro-suave {
+    border-color: color-mix(in srgb, var(--color-ventura-oro) 38%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
